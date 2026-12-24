@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <meta name="description" content="A simple, private way to prepare video downloads from supported public links.">
+  <title>Clipdrop — video downloads, made simple</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Clipdrop home"><span class="brand-mark" aria-hidden="true">↧</span><span>clip<span class="brand-accent">drop</span></span></a>
+    <span class="privacy-note"><span class="status-dot" aria-hidden="true"></span> Private by design</span>
+  </header>
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">A lighter way to save</p>
+      <h1 id="page-title">Your video.<br><span>Ready when you are.</span></h1>
+      <p class="hero-copy">Paste a public video link, choose a format, and download it straight to your device.</p>
+      <form id="url-form" class="url-card">
+        <label for="url-input">Video link</label>
+        <div class="input-row">
+          <div class="url-field"><span class="link-icon" aria-hidden="true">↗</span><input id="url-input" name="url" type="url" inputmode="url" placeholder="https://…" autocomplete="url" required aria-describedby="url-hint"></div>
+          <button id="paste-btn" class="paste-btn" type="button" aria-label="Paste link from clipboard">Paste</button>
+          <button id="fetch-btn" class="primary-btn" type="submit"><span>Find video</span><span aria-hidden="true">→</span></button>
+        </div>
+        <p id="url-hint" class="form-hint">Works with supported public video pages. Your link is processed only to prepare your download.</p>
+      </form>
+      <div id="error-banner" class="notice error-notice" role="alert" hidden><span aria-hidden="true">!</span><p id="error-message"></p></div>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Your selection</p><h2>Video details</h2></div><button id="reset-btn" class="text-btn" type="button">Start over</button></div>
+      <article class="video-card">
+        <div class="thumb-wrap"><img id="video-thumb" alt="Video thumbnail" hidden><div id="thumb-placeholder" class="thumb-placeholder"><span aria-hidden="true">▶</span></div></div>
+        <div class="video-details"><p class="video-kicker">VIDEO PREVIEW</p><h3 id="video-title"></h3><div class="video-meta"><span id="video-uploader"></span><span id="video-duration"></span></div></div>
+      </article>
+      <div class="section-heading format-heading"><div><p class="eyebrow">Pick what fits</p><h2>Download format</h2></div><span class="format-count" id="format-count"></span></div>
+      <div id="format-grid" class="format-grid" role="radiogroup" aria-label="Available video formats"></div>
+      <p id="format-hint" class="format-hint"></p>
+      <div class="download-row"><div class="download-explain"><span class="download-icon" aria-hidden="true">↓</span><div><strong>Ready to save?</strong><p id="dl-status">Choose a format to continue.</p></div></div><button id="dl-btn" class="primary-btn" type="button" disabled>Download video <span aria-hidden="true">↗</span></button></div>
+    </section>
+    <aside class="trust-strip"><div><span class="trust-icon">✳</span><p><strong>Less clutter</strong><br>No account or app install needed.</p></div><div><span class="trust-icon">⌁</span><p><strong>Direct to your device</strong><br>Downloads stream without being stored here.</p></div><div><span class="trust-icon">♡</span><p><strong>Use responsibly</strong><br>Only save content you’re allowed to access.</p></div></aside>
+  </main>
+  <footer><span>Clipdrop <span class="footer-sep">/</span> Simple tools, thoughtfully made.</span><span>Respect creators and platform terms.</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

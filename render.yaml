@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: video-downloader
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    maxShutdownDelaySeconds: 25
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DOWNLOAD_DIR
+        value: /tmp/video-downloader
+      - key: TMPDIR
+        value: /tmp/video-downloader
+      - key: MAX_DOWNLOAD_DURATION
+        value: "3600"
+      - key: MAX_CONCURRENT_DOWNLOADS
+        value: "1"
+      - key: MAX_CONCURRENT_INFO
+        value: "1"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000"
+      - key: RATE_LIMIT_MAX
+        value: "30"
+      - key: DOWNLOAD_RATE_LIMIT_MAX
+        value: "5"
+      - key: TEMP_FILE_TTL_MS
+        value: "86400000"
+      - key: CLEANUP_INTERVAL_MS
+        value: "3600000"
+      - key: SHUTDOWN_GRACE_MS
+        value: "15000"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
