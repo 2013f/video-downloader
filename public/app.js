@@ -53,16 +53,18 @@
       if (item.vcodec && item.vcodec !== 'none') {
         const key = item.resolution || (item.height ? `${item.height}p` : 'Video');
         const prior = video.get(key);
-        if (!prior || (item.tbr || 0) > (prior.tbr || 0)) video.set(key, item);
+        if (!prior || (item.height || 0) > (prior.height || 0) || ((item.height || 0) === (prior.height || 0) && (item.tbr || 0) > (prior.tbr || 0))) video.set(key, item);
       } else if (item.acodec && item.acodec !== 'none' && (!audio || (item.tbr || 0) > (audio.tbr || 0))) audio = item;
     }
     const sorted = [...video.entries()].sort((a, b) => (parseInt(b[0], 10) || 0) - (parseInt(a[0], 10) || 0));
     const options = [];
     if (sorted.length && audio) {
-      options.push({ id: `${sorted[0][1].format_id}+${audio.format_id}`, ext: 'mp4', label: 'Best quality', resolution: sorted[0][0], note: 'MP4 · video + audio merged' });
+      for (const [resolution, item] of sorted) {
+        options.push({ id: `${item.format_id}+${audio.format_id}`, ext: 'mp4', label: `${resolution} · MP4`, resolution: 'VIDEO + SOUND', note: `Merged MP4 · ${humanSize(item.filesize)}` });
+      }
     }
     for (const [resolution, item] of sorted) {
-      options.push({ id: item.format_id, ext: item.ext, label: resolution, resolution: `${item.ext.toUpperCase()} video`, note: `${item.acodec !== 'none' ? 'Includes audio' : 'Video only'} · ${humanSize(item.filesize)}` });
+      if (item.acodec && item.acodec !== 'none') options.push({ id: item.format_id, ext: item.ext, label: `${resolution} · audio included`, resolution: `${item.ext.toUpperCase()} · VIDEO + SOUND`, note: `Single file · ${humanSize(item.filesize)}` });
     }
     if (audio) options.push({ id: audio.format_id, ext: audio.ext, label: 'Audio only', resolution: audio.ext.toUpperCase(), note: humanSize(audio.filesize) });
     if (audio) options.push({ id: 'audio-mp3', ext: 'mp3', label: 'MP3 audio', resolution: 'MP3', note: 'Converted audio · smaller file' });
@@ -105,7 +107,7 @@
       grid.append(card);
     });
     downloadButton.disabled = false;
-    hint.textContent = 'Some high quality formats may need extra processing time.';
+    hint.textContent = 'MP4 quality options include video and sound. Higher resolutions can take longer to prepare.';
     status.textContent = `Selected ${options[0].label}. The file streams directly to your browser.`;
   };
 
