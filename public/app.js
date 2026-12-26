@@ -18,6 +18,21 @@
   const hint = document.getElementById('format-hint');
   const downloadButton = document.getElementById('dl-btn');
   const status = document.getElementById('dl-status');
+  const themeToggle = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('rida-theme');
+  if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+  const updateThemeButton = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+    themeToggle.innerHTML = `<span aria-hidden="true">${dark ? '☀' : '☾'}</span>`;
+  };
+  updateThemeButton();
+  themeToggle.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    localStorage.setItem('rida-theme', dark ? 'dark' : 'light');
+    updateThemeButton();
+  });
   let currentUrl = '';
   let selectedFormat = '';
   let selectedExt = 'mp4';
